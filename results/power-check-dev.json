@@ -1,0 +1,31 @@
+{
+ "label": "authored diagnostic",
+ "slice": "development (even ids)",
+ "years": [
+  1993,
+  1994,
+  1995
+ ],
+ "windows": [
+  1,
+  7
+ ],
+ "bootstrap": 500,
+ "seed": 20261205,
+ "results": {
+  "r>=1": {
+   "n_dev": 1596,
+   "delta_long_minus_short": 0.006549708366480748,
+   "boot_se": 0.009411661261793682,
+   "half_width_95": 0.018446856073115615,
+   "projected_half_width_95_eval": 0.018446856073115615
+  },
+  "r>=5": {
+   "n_dev": 764,
+   "delta_long_minus_short": 0.003999949419368345,
+   "boot_se": 0.004821786678337882,
+   "half_width_95": 0.00945070188954225,
+   "projected_half_width_95_eval": 0.00945070188954225
+  }
+ }
+}

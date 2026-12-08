@@ -1,0 +1,228 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension.json": "b8aa123670c14fd910f863b10de41c5ccb8d2789cb1604124b75868f97c4553d",
+  "../../cache/datasets/snap-cit-hepth/cit-HepTh.txt.gz": "7df944b502bd7b687b0e7e94ba9b0a87f202693254558ae5f8ea45657697eb32",
+  "../../cache/datasets/snap-cit-hepth/cit-HepTh-abstracts.tar.gz": "d4f33c10ebae1d504328e62b5232ea67ac43ebaa1bd58fda13385ae29e610026"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "split: every cohort id is odd",
+   "ok": true,
+   "detail": "evaluation slice only"
+  },
+  {
+   "name": "split: cohort years are 1993 to 1995",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "count: n_papers",
+   "ok": true,
+   "detail": "807 vs 807"
+  },
+  {
+   "name": "count: short_fit.n and long_fit.n equal n_papers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "count: mechanism n_k1",
+   "ok": true,
+   "detail": "292 vs 292"
+  },
+  {
+   "name": "count: mechanism n_k3plus",
+   "ok": true,
+   "detail": "226 vs 226"
+  },
+  {
+   "name": "count: bootstrap and permutations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed matches protocol",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recompute: short_fit.b_k",
+   "ok": true,
+   "detail": "-0.0026802320145154377 vs -0.002680232014515489"
+  },
+  {
+   "name": "recompute: short_fit.se",
+   "ok": true,
+   "detail": "0.007767091586921927 vs 0.007767091586921931"
+  },
+  {
+   "name": "recompute: long_fit.b_k",
+   "ok": true,
+   "detail": "-0.005295972757657956 vs -0.0052959727576579714"
+  },
+  {
+   "name": "recompute: long_fit.se",
+   "ok": true,
+   "detail": "0.005975768932915325 vs 0.00597576893291531"
+  },
+  {
+   "name": "recompute: primary delta_b_k",
+   "ok": true,
+   "detail": "-0.002615740743142518 vs -0.0026157407431424825"
+  },
+  {
+   "name": "identity: delta = long b_k minus short b_k",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: ci90 nested in ci95 and both ordered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: point inside ci95",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recompute: ci95 ends",
+   "ok": true,
+   "detail": "[-0.01260870950845971, 0.006756212395852749] vs [-0.0134454407433201, 0.006706350683961647]"
+  },
+  {
+   "name": "recompute: ci90 ends",
+   "ok": true,
+   "detail": "[-0.010843482673548609, 0.005405121628862835] vs [-0.011523884123663139, 0.0053479243963207995]"
+  },
+  {
+   "name": "decision rule on reported intervals",
+   "ok": true,
+   "detail": "tie within the equivalence margin"
+  },
+  {
+   "name": "decision rule on recomputed intervals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mde equals protocol margin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recompute: mechanism ni_share_gain_k1",
+   "ok": true,
+   "detail": "0.048303194048659515 vs 0.04830319404865951"
+  },
+  {
+   "name": "recompute: mechanism ni_share_gain_k3plus",
+   "ok": true,
+   "detail": "0.06401014174807249 vs 0.06401014174807249"
+  },
+  {
+   "name": "recompute: mechanism difference",
+   "ok": true,
+   "detail": "-0.01570694769941297 vs -0.015706947699412978"
+  },
+  {
+   "name": "identity: mechanism difference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recompute: control mean",
+   "ok": true,
+   "detail": "0.00020420635185549061 vs 0.00013416366475932606"
+  },
+  {
+   "name": "recompute: control sd",
+   "ok": true,
+   "detail": "0.005642555559110414 vs 0.005607185658180988"
+  },
+  {
+   "name": "recompute: control share at or below observed",
+   "ok": true,
+   "detail": "0.28 vs 0.335"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the 1 and 7 year fits",
+   "rejected": true
+  },
+  {
+   "name": "reorder: reverse the ci95 ends",
+   "rejected": true
+  },
+  {
+   "name": "score change: delta_b_k plus 0.001",
+   "rejected": true
+  },
+  {
+   "name": "score change: long b_k plus 1e-6",
+   "rejected": true
+  },
+  {
+   "name": "membership change: n_papers plus 1",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one k = 1 paper moved out",
+   "rejected": true
+  },
+  {
+   "name": "label flip: verdict set to supported",
+   "rejected": true
+  },
+  {
+   "name": "membership change: an even id added to the cohort",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.0026157407431424825,
+  "n_papers": 807,
+  "cohort_ids_sha256": "e47c72b3598ebeaf5fad71a7943440514d12acf3530cddaa1f7845dd1d5f369d",
+  "short_fit": {
+   "b_k": -0.002680232014515489,
+   "se": 0.007767091586921931
+  },
+  "long_fit": {
+   "b_k": -0.0052959727576579714,
+   "se": 0.00597576893291531
+  },
+  "ci95": [
+   -0.0134454407433201,
+   0.006706350683961647
+  ],
+  "ci90": [
+   -0.011523884123663139,
+   0.0053479243963207995
+  ],
+  "mechanism": {
+   "ni_share_gain_k1": 0.04830319404865951,
+   "n_k1": 292,
+   "ni_share_gain_k3plus": 0.06401014174807249,
+   "n_k3plus": 226,
+   "difference": -0.015706947699412978
+  },
+  "control": {
+   "mean": 0.00013416366475932606,
+   "sd": 0.005607185658180988,
+   "share_at_or_below_observed": 0.335
+  },
+  "verdict_by_rule": "tie within the equivalence margin"
+ },
+ "tolerances": {
+  "point_estimates": 1e-09,
+  "interval_ends_and_control": 0.002,
+  "control_share": 0.1374772708486752
+ },
+ "notes": [
+  "dry runs before this record: one kept the 39 self-loop edges (slopes off by up to 1e-4, cohort and mechanism exact); one used a 0.05 share tolerance, which the permutation share missed (0.28 against 0.335)"
+ ]
+}

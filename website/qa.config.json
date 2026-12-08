@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["team-size-disruption-prefs"],
+  "steps": [
+    {"name": "select the paired change", "actions": [{"click": "#case-list [data-case=paired-change]"}], "expect": [{"text": ["#case-detail", "Change in slope-0.0026"]}, {"count": ["#case-list [aria-pressed=true]", 1]}]},
+    {"name": "compare with the cross-cohort baseline", "actions": [{"select": ["#compare-with", "cross-cohort"]}], "expect": [{"text": ["#case-detail", "1 minus 9 year difference0.0028"]}]},
+    {"name": "open the extension disclosure", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"visible": "details:nth-of-type(3) h3"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "#case-list [data-case=mechanism]"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

@@ -1,0 +1,291 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 807 HEP-TH papers from 1993 to 1995, the slope of D on ln team size was -0.0027 at a 1-year citation window and -0.0053 at a 7-year window.",
+   "display_values": [
+    "807",
+    "1993",
+    "1995",
+    "-0.0027",
+    "-0.0053",
+    "1",
+    "7"
+   ],
+   "label": "actual local execution"
+  },
+  {
+   "id": "C2",
+   "text": "The change from 1 to 7 years was -0.0026, with a paired bootstrap 95% interval of -0.0126 to 0.0068 over 2,000 resamples.",
+   "display_values": [
+    "-0.0026",
+    "95",
+    "-0.0126",
+    "0.0068",
+    "2,000",
+    "1",
+    "7"
+   ],
+   "label": "actual local execution"
+  },
+  {
+   "id": "C3",
+   "text": "The pre-set target for support, a 95% interval entirely below 0, was missed.",
+   "display_values": [
+    "95",
+    "0"
+   ],
+   "label": "actual local execution"
+  },
+  {
+   "id": "C4",
+   "text": "The minimum detectable effect was 0.0135, larger than the paper's reported change of -0.0040, so the result is inconclusive at the paper's effect size.",
+   "display_values": [
+    "0.0135",
+    "-0.0040"
+   ],
+   "label": "actual local execution"
+  },
+  {
+   "id": "C5",
+   "text": "With team size permuted within year 200 times, the change averaged 0.0002 (SD 0.0056), and 56 of 200 permutations were at or below the observed change.",
+   "display_values": [
+    "200",
+    "0.0002",
+    "0.0056",
+    "56",
+    "0.28"
+   ],
+   "label": "actual local execution"
+  },
+  {
+   "id": "C6",
+   "text": "Single-author papers gained 0.048 in n_i share from 1 to 7 years (292 papers) and papers with 3 or more authors gained 0.064 (226 papers), the opposite of what an aging account predicts.",
+   "display_values": [
+    "0.048",
+    "292",
+    "3",
+    "0.064",
+    "226",
+    "-0.016",
+    "1",
+    "7"
+   ],
+   "label": "actual local execution"
+  },
+  {
+   "id": "C7",
+   "text": "In the paper's cross-cohort design on the development slice, the 1 minus 9 year difference was 0.0028, with a 95% interval of -0.0304 to 0.0360.",
+   "display_values": [
+    "1",
+    "9",
+    "0.0028",
+    "95",
+    "-0.0304",
+    "0.0360",
+    "-0.0064",
+    "-0.0092",
+    "1,014",
+    "118"
+   ],
+   "label": "actual local execution"
+  },
+  {
+   "id": "C8",
+   "text": "A separately written validator passed 28 of 28 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "28",
+    "8"
+   ],
+   "label": "separately implemented local validation"
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun from the sealed files matched 60 of 60 compared fields, and 7 of 7 unit tests passed.",
+   "display_values": [
+    "60",
+    "7"
+   ],
+   "label": "clean rerun"
+  },
+  {
+   "id": "C10",
+   "text": "The data are SNAP cit-HepTh: 27,770 papers and 352,807 in-network citation edges.",
+   "display_values": [
+    "27,770",
+    "352,807"
+   ],
+   "label": "actual local execution"
+  }
+ ],
+ "cases": [
+  {
+   "id": "paired-1y",
+   "setting": "Paired cohort, 1993 to 1995, 1-year citation window",
+   "claim_ids": [
+    "C1"
+   ],
+   "facts": [
+    [
+     "Papers",
+     "807"
+    ],
+    [
+     "Slope of D on ln team size",
+     "-0.0027"
+    ]
+   ]
+  },
+  {
+   "id": "paired-7y",
+   "setting": "Paired cohort, 1993 to 1995, 7-year citation window",
+   "claim_ids": [
+    "C1"
+   ],
+   "facts": [
+    [
+     "Papers",
+     "807"
+    ],
+    [
+     "Slope of D on ln team size",
+     "-0.0053"
+    ]
+   ]
+  },
+  {
+   "id": "paired-change",
+   "setting": "Paired cohort, change from 1 to 7 years",
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "facts": [
+    [
+     "Change in slope",
+     "-0.0026"
+    ],
+    [
+     "95% interval, low",
+     "-0.0126"
+    ],
+    [
+     "95% interval, high",
+     "0.0068"
+    ],
+    [
+     "Bootstrap resamples",
+     "2,000"
+    ],
+    [
+     "Minimum detectable effect",
+     "0.0135"
+    ]
+   ]
+  },
+  {
+   "id": "permuted-control",
+   "setting": "Paired cohort, team size permuted within year",
+   "claim_ids": [
+    "C5"
+   ],
+   "facts": [
+    [
+     "Permutations",
+     "200"
+    ],
+    [
+     "Mean change",
+     "0.0002"
+    ],
+    [
+     "SD of change",
+     "0.0056"
+    ],
+    [
+     "At or below the observed change",
+     "56"
+    ]
+   ]
+  },
+  {
+   "id": "mechanism",
+   "setting": "Paired cohort, n_i share gain from 1 to 7 years by team size",
+   "claim_ids": [
+    "C6"
+   ],
+   "facts": [
+    [
+     "Single-author papers",
+     "292"
+    ],
+    [
+     "Gain, single author",
+     "0.048"
+    ],
+    [
+     "Papers with 3 or more authors",
+     "226"
+    ],
+    [
+     "Gain, 3 or more authors",
+     "0.064"
+    ],
+    [
+     "Difference",
+     "-0.016"
+    ]
+   ]
+  },
+  {
+   "id": "cross-cohort",
+   "setting": "Cross-cohort design, development slice, 1 and 9 year windows",
+   "claim_ids": [
+    "C7"
+   ],
+   "facts": [
+    [
+     "Papers, 1-year cohort",
+     "1,014"
+    ],
+    [
+     "Slope, 1-year cohort",
+     "-0.0064"
+    ],
+    [
+     "Papers, 9-year cohort",
+     "118"
+    ],
+    [
+     "Slope, 9-year cohort",
+     "-0.0092"
+    ],
+    [
+     "1 minus 9 year difference",
+     "0.0028"
+    ],
+    [
+     "95% interval, low",
+     "-0.0304"
+    ],
+    [
+     "95% interval, high",
+     "0.0360"
+    ]
+   ]
+  }
+ ],
+ "ruler": {
+  "margin": "0.0135",
+  "observed": "-0.0026",
+  "observed_low": "-0.0126",
+  "observed_high": "0.0068",
+  "control_mean": "0.0002",
+  "control_sd": "0.0056",
+  "paper_change": "-0.0040"
+ },
+ "data_sha256": "c82b2c69c819defe8635094d51ae38c559e6a0527dbf17405303d50ac0bca76b"
+}

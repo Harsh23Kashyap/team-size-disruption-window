@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Team size and the Disruption Index at two citation windows</title>
+  <meta name="description" content="A paired-cohort test of whether the team-size slope on the Disruption Index falls as the citation window gets longer, on the arXiv HEP-TH citation network.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study, run on the arXiv HEP-TH citation network</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="card" hidden>
+      <p>The saved results could not be loaded. Check the connection, then try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <h1>On the same papers, does the team-size slope on the Disruption Index fall when we count citations for longer?</h1>
+
+      <div class="split">
+        <section class="card" aria-labelledby="paper-h">
+          <h2 id="paper-h">What the paper reported, one cohort per window</h2>
+          <p>Lin, Li and Wu fit the Disruption Index D against the log of team size, with year effects, on Microsoft Academic Graph papers. Each citation window got its own publication cohort. The slope was positive at short windows and turned negative from about a decade on; between their 1-year window and their decade window it changed by -0.0040. Their reading: the negative link between team size and disruption holds once citations are counted long enough, and a short window makes larger teams look more disruptive.</p>
+          <p class="muted">Paper: "Team Size and Its Negative Impact on the Disruption Index", arXiv 2502.00219v2.</p>
+        </section>
+
+        <section class="card card-ours" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our test: one cohort, 1993 to 1995, read at 1 and 7 years</h2>
+          <p class="finding"><span class="fig">-0.0026</span> change in the slope from 1 to 7 years, on 807 papers. Paired bootstrap 95% interval -0.0126 to 0.0068.</p>
+          <p>The interval includes 0 and also includes the paper's -0.0040. Our minimum detectable effect is 0.0135, so this test cannot tell a change the size of the paper's from no change. It neither confirms nor contradicts the paper.</p>
+          <p><strong>Control:</strong> with team size shuffled within year 200 times, the change averaged 0.0002 (SD 0.0056); 56 of 200 shuffles came out at or below the observed change.</p>
+          <p id="saved-example" class="example"></p>
+          <p><a class="action" href="#compare-h">Compare the measured settings</a></p>
+        </section>
+      </div>
+
+      <section aria-labelledby="compare-h" class="block">
+        <h2 id="compare-h">Compare measured settings</h2>
+        <p>Pick a setting to read its numbers, its claim and its evidence label. Pick a second one to set them side by side, then save the comparison as a file. The saved file carries the data checksum and claim ids, and <code>website/tools/check_export.py</code> checks it against the shipped data.</p>
+        <div class="app-grid">
+          <div class="cases" role="group" aria-label="Measured settings" id="case-list"></div>
+          <div class="detail">
+            <div class="compare-bar">
+              <label for="compare-with">Compare with</label>
+              <select id="compare-with"></select>
+            </div>
+            <div class="stack-grid" id="case-detail" aria-live="polite"></div>
+            <div class="controls">
+              <button id="export" type="button" class="primary">Save this comparison</button>
+              <button id="play" type="button">Walk through all six</button>
+              <button id="pause" type="button">Pause</button>
+              <button id="reset" type="button">Back to the first</button>
+              <span id="playstate" class="muted">paused</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ruler-h" class="block">
+        <h2 id="ruler-h">Window ruler: change in slope, paired cohort, 7 years minus 1 year</h2>
+        <div class="scroll-region" role="region" aria-label="Window ruler chart" tabindex="0" id="ruler"></div>
+        <p class="muted" id="ruler-text"></p>
+      </section>
+
+      <section aria-labelledby="more-h" class="block">
+        <h2 id="more-h">Method, reproduction, extension and limits</h2>
+
+        <details>
+          <summary>The paper's method in plain terms</summary>
+          <p>For each paper, later papers that cite it are sorted into three kinds: those that cite only the paper (n_i), those that cite the paper and its references (n_j), and those that cite only its references (n_k). D is (n_i minus n_j) divided by the sum of all three. High D means later work builds on the paper instead of its sources. The paper regresses D on the log of team size with year effects, once per citation window, and reads the slope.</p>
+        </details>
+
+        <details>
+          <summary>Reproduction: the paper's cross-cohort design on HEP-TH</summary>
+          <h3>Cross-cohort design, development slice, 1 and 9 year windows</h3>
+          <p>We first ran the paper's own design, one cohort per window, on the development half of the network (even ids). The slope was -0.0064 at 1 year (1,014 papers) and -0.0092 at 9 years (118 papers). The 1 minus 9 year difference was 0.0028, 95% interval -0.0304 to 0.0360: consistent with the paper but unresolved. This interval is far wider than the paper's change, which is why we moved to a paired design before the main run.</p>
+        </details>
+
+        <details>
+          <summary>Extension: the paired-cohort test</summary>
+          <h3>Paired cohort, 1993 to 1995, 1 and 7 year windows</h3>
+          <p>We held the papers fixed and changed only the window. On 807 papers from the evaluation half (odd ids), the slope was -0.0027 at 1 year and -0.0053 at 7 years. The change was -0.0026, paired bootstrap 95% interval -0.0126 to 0.0068 over 2,000 resamples. The target set before the run, a 95% interval entirely below 0, was missed.</p>
+          <h3>Mechanism check: n_i share gain by team size, paired cohort</h3>
+          <p>If the slope falls because small-team papers gain disruption late, as later citers cite them without their references, single-author papers should gain more n_i share (n_i over n_i plus n_j) than larger teams. From 1 to 7 years they gained 0.048 (292 papers), against 0.064 for papers with 3 or more authors (226 papers), a difference of -0.016. The sign runs against that account.</p>
+        </details>
+
+        <details>
+          <summary>What the application does</summary>
+          <p>It lists the six measured settings above. Each shows its numbers, the claim it supports and that claim's evidence label. The export writes a JSON file with both settings, the claim ids, the package version and the data checksum. The checker in <code>website/tools/</code> rejects a file whose values or checksum do not match the shipped data. No titles, abstracts or author names from the dataset are shown, so no scraped text needed redaction.</p>
+        </details>
+
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>One subfield, high-energy theory, in a closed network: references and citations outside the set are missing.</li>
+            <li>Our longest paired window is 7 years, shorter than the window at which the paper's slope turns negative.</li>
+            <li>Team size comes from parsing the abstract author line, which can miscount names. Dates come from arXiv ids.</li>
+            <li>The bootstrap treats papers as independent, so the intervals may be too narrow.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Evidence and checks</summary>
+          <p>A separately written validator, with its own parsing of the raw files, passed 28 of 28 checks and rejected 8 of 8 planted corruptions. A clean rerun from the sealed files matched 60 of 60 compared fields, and 7 of 7 unit tests passed.</p>
+          <div id="claims-list"></div>
+        </details>
+
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Lin, Li and Wu, arXiv 2502.00219v2, <a href="https://arxiv.org/abs/2502.00219v2">arxiv.org/abs/2502.00219v2</a>. Read, not redistributed.</li>
+            <li>Data: SNAP cit-HepTh, 27,770 papers and 352,807 in-network citation edges, <a href="https://snap.stanford.edu/data/cit-HepTh.html">snap.stanford.edu/data/cit-HepTh.html</a>. No license is stated on the page, so the raw files are not copied here.</li>
+            <li>Design review notes draw on the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Team Size and Its Negative Impact on the Disruption Index"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

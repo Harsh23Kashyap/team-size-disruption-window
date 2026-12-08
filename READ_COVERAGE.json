@@ -1,0 +1,40 @@
+{
+ "paper": {
+  "title": "Team Size and Its Negative Impact on the Disruption Index",
+  "version": "arXiv 2502.00219v2",
+  "url": "https://arxiv.org/abs/2502.00219v2",
+  "pdf_sha256": "d49cf877cd52425e3eb8e045502779185fd072caadb830fb12ba3d00d09eb047"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "Main (introduction, Table 1, Eq. 1 replication and window test)",
+  "Figure 1",
+  "Eq. 2 dummy-variable model",
+  "Figure 2",
+  "Closing discussion",
+  "References"
+ ],
+ "pages_total": 6,
+ "pages_read": 6,
+ "pages_skimmed": 0,
+ "figures_total": 3,
+ "figures_inspected": [
+  "Table 1 (text)",
+  "Figure 1 (image, panels a to f)",
+  "Figure 2 (image, panels a and b)"
+ ],
+ "code": {
+  "repo": "none released (paper used STATA 13.0 xtreg)",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [],
+ "open_questions": [
+  "Exact Disruption Index variant (CD with or without the N_k term) is not restated in this paper; it cites Wu, Wang and Evans 2019 for the definition.",
+  "Whether self-citations were removed in the 2025 regressions is not stated; Table 1 says the 2019 study removed them.",
+  "Figure 1 slopes are reported per ln team size with other covariates at their means; the y-axis scale is not legible in the extracted image.",
+  "The 2005 cohort check (676,831 papers) is described as nearly identical to Fig. 2 but no numbers are shown."
+ ]
+}

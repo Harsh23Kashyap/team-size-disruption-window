@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/team-size-disruption-comparison-mechanism-vs-paired-7y.json"
+exit 0
+export check PASS team-size-disruption-comparison-mechanism-vs-paired-7y.json
+

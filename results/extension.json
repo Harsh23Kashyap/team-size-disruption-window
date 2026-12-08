@@ -1,0 +1,66 @@
+{
+ "label": "actual local execution",
+ "slice": "evaluation (odd ids)",
+ "years": [
+  1993,
+  1994,
+  1995
+ ],
+ "windows": [
+  1,
+  7
+ ],
+ "filter": {
+  "k": [
+   1,
+   10
+  ],
+  "r": [
+   5,
+   50
+  ],
+  "c": [
+   1,
+   1000
+  ]
+ },
+ "bootstrap": 2000,
+ "seed": 20261205,
+ "n_papers": 807,
+ "primary": {
+  "delta_b_k": -0.002615740743142518,
+  "ci95": [
+   -0.01260870950845971,
+   0.006756212395852749
+  ],
+  "ci90": [
+   -0.010843482673548609,
+   0.005405121628862835
+  ],
+  "mde": 0.0135,
+  "verdict": "tie within the equivalence margin"
+ },
+ "short_fit": {
+  "b_k": -0.0026802320145154377,
+  "se": 0.007767091586921927,
+  "n": 807
+ },
+ "long_fit": {
+  "b_k": -0.005295972757657956,
+  "se": 0.005975768932915325,
+  "n": 807
+ },
+ "mechanism": {
+  "ni_share_gain_k1": 0.048303194048659515,
+  "n_k1": 292,
+  "ni_share_gain_k3plus": 0.06401014174807249,
+  "n_k3plus": 226,
+  "difference": -0.01570694769941297
+ },
+ "control_permuted_k": {
+  "mean": 0.00020420635185549061,
+  "sd": 0.005642555559110414,
+  "share_at_or_below_observed": 0.28,
+  "permutations": 200
+ }
+}
