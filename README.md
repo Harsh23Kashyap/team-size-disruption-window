@@ -1,5 +1,7 @@
 # Team size and the Disruption Index under a longer citation window
 
+[Study website](https://harsh23kashyap.github.io/team-size-disruption-window/)
+
 An independent, reduced-scale study of Lin, Li and Wu, "Team Size and Its Negative Impact on the Disruption Index" (arXiv 2502.00219v2), on the SNAP cit-HepTh citation network.
 
 ## Question
