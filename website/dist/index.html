@@ -18,6 +18,7 @@
 </style>
   <script type="module" crossorigin src="./assets/main-DBBMxkrq.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-BiJzl4lM.css">
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +33,7 @@
     </div>
     <div id="app" hidden>
       <h1>How does citation window length change the team-size result?</h1>
+          <p><a class="opening-jump" href="#compare-h">Compare the measured settings</a></p>
 <details class="study-question"><summary>Read the full question</summary><p>On the same papers, does the team-size slope on the Disruption Index fall when we count citations for longer?</p></details>
 
       <div class="split">
@@ -47,12 +49,11 @@
           <p>The interval includes 0 and also includes the paper's -0.0040. Our minimum detectable effect is 0.0135, so this test cannot tell a change the size of the paper's from no change. It neither confirms nor contradicts the paper.</p>
           <p><strong>Control:</strong> with team size shuffled within year 200 times, the change averaged 0.0002 (SD 0.0056); 56 of 200 shuffles came out at or below the observed change.</p>
           <p id="saved-example" class="example"></p>
-          <p><a class="action" href="#compare-h">Compare the measured settings</a></p>
         </section>
       </div>
 
       <section aria-labelledby="compare-h" class="block">
-        <h2 id="compare-h">Compare measured settings</h2>
+        <h2 id="compare-h" tabindex="-1">Compare measured settings</h2>
         <p>Pick a setting to read its numbers, its claim and its evidence label. Pick a second one to set them side by side, then save the comparison as a file. The saved file carries the data checksum and claim ids, and <code>website/tools/check_export.py</code> checks it against the shipped data.</p>
         <div class="app-grid">
           <div class="cases" role="group" aria-label="Measured settings" id="case-list"></div>
